@@ -9,6 +9,7 @@
 pub mod glass;
 pub mod mpv_preview;
 mod theme;
+pub mod tray_menu;
 
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -567,8 +568,12 @@ fn window_control(
         .text_color(fg)
         .cursor_pointer()
         .hover(move |style| style.bg(hover_bg).text_color(hover_fg))
-        .on_click(move |_, window, _| match action {
-            WindowAction::Minimize => window.minimize_window(),
+        .on_click(move |_, window, cx| match action {
+            WindowAction::Minimize => {
+                // 托盘左键靠这个状态决定恢复还是最小化，见 ui::tray_menu。
+                crate::ui::tray_menu::note_main_window_minimized(cx);
+                window.minimize_window();
+            }
             WindowAction::ToggleMaximize => window.zoom_window(),
             WindowAction::Close => window.remove_window(),
         })

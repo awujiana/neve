@@ -68,10 +68,16 @@ fn main() {
             ..Default::default()
         };
         // open_window 会自动挂载 Root（组件库主题/弹层宿主）
-        if let Err(error) = open_window(options, cx, move |_window, cx| {
+        let main_window = match open_window(options, cx, move |_window, cx| {
             cx.new(|cx| ui::AppShell::new(players, panels, appearance, cx))
         }) {
-            eprintln!("无法打开 Névé 主窗口：{error}");
-        }
+            Ok(handle) => Some(handle),
+            Err(error) => {
+                eprintln!("无法打开 Névé 主窗口：{error}");
+                None
+            }
+        };
+        // 托盘：左键切换主窗口，右键玻璃菜单（交互 1:1 复刻 QcClip）
+        ui::tray_menu::install(main_window, cx);
     });
 }

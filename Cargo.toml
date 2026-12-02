@@ -9,6 +9,11 @@ license = "AGPL-3.0"
 # GPUI Kit：单依赖入口，内含 GPUI + gpui-base + gpui-component（75+ 组件）与平台启动封装
 gpui-kit = "0.7"
 
+# 任务栏托盘图标与点击事件（QcClip 同款，锁版本保证 API 一致）
+tray-icon = "=0.24.1"
+# 托盘点击事件从 Win32 消息线程桥接进 GPUI 主线程的异步通道
+async-channel = "2"
+
 # Windows 注册表读取（core::players 注册表扫描）
 [target.'cfg(windows)'.dependencies]
 winreg = "0.56"
